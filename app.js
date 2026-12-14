@@ -26,7 +26,10 @@ const songNodes=tracks.map((t,i)=>{
  const btn=document.createElement('button');
  btn.className='track';
  btn.innerHTML='<span class="num">'+t.num+'</span><span class="entry"><b>'+t.name+'</b>'+(t.key?'<small>'+t.key+'</small>':'')+'</span><span class="time">'+time(t.seconds)+'</span><span class="action">'+icon('play')+'</span>';
- btn.onclick=()=>{if(i===index) toggle();else select(i,true)};
+ btn.onclick=()=>{
+  if(i===index)toggle();else select(i,true);
+  if(!sound.paused&&$('play').getBoundingClientRect().bottom<0)window.scrollTo(0,0);
+ };
  $('tracks').append(btn);return btn;
 });
 function filter() {
