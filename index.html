@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#073e29">
+<title>Pasta de Natal · Coral Alvorada</title>
+<meta name="description" content="Ouça as músicas ao piano e baixe as partituras do Coral Alvorada por instrumento ou em quatro vozes.">
+<link rel="icon" href="estrela.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<script src="catalogo.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="top">
+ <div class="brand"><img src="estrela.svg" width="50" height="50" alt=""><div>Pasta de Natal<small>Coral Alvorada</small></div></div>
+ <nav aria-label="Seções"><a href="#ouvir" id="goAudio" aria-current="page"><span data-i="headphones"></span>Ouvir</a><a href="#partituras" id="goScores"><span data-i="notes"></span>Partituras</a></nav>
+</div></header>
+<main>
+<section id="listen" aria-label="Ouvir músicas">
+ <div class="player" aria-label="Reprodutor">
+  <div class="now"><img class="art" src="igreja.png" alt=""><div class="info">
+   <h1 id="title">O Primeiro Natal</h1>
+   <div id="detail">01 · Piano</div>
+   <div class="timeline">
+    <input type="range" min="0" max="40" step=".1" value="0" id="seek" aria-label="Posição na música">
+    <div class="times"><span id="current">0:00</span><span id="duration">0:40</span></div>
+   </div>
+  </div></div>
+  <div class="controls">
+   <button id="repeat" aria-label="Repetir faixa" aria-pressed="false" title="Repetir faixa" data-i="repeat"></button>
+   <button id="prev" aria-label="Faixa anterior" title="Faixa anterior" data-i="prev"></button>
+   <button id="play" aria-label="Reproduzir" data-i="play"></button>
+   <button id="next" aria-label="Próxima faixa" title="Próxima faixa" data-i="next"></button>
+   <a download id="getSong" aria-label="Baixar MP3" title="Baixar MP3" data-i="download"></a>
+  </div>
+  <audio id="sound" preload="metadata"></audio>
+  <div id="notice" role="status"></div>
+ </div>
+ <div class="list"><div class="heading"><h2>Repertório</h2><span id="count" aria-live="polite"></span></div>
+  <label class="search"><span data-i="search"></span><input type="search" id="searchSong" aria-label="Buscar música" placeholder="Buscar música" autocomplete="off"></label>
+  <div id="tracks"></div>
+ </div>
+</section>
+<section id="scores" hidden aria-label="Partituras">
+ <h1>Partituras</h1>
+ <label class="search"><span data-i="search"></span><input type="search" id="searchPdf" aria-label="Buscar instrumento ou música" placeholder="Buscar instrumento ou música" autocomplete="off"></label>
+ <div class="switch"><button id="byBook" aria-pressed="true">Por instrumento</button><button id="bySong" aria-pressed="false">Quatro vozes</button></div>
+ <div id="files"></div>
+</section>
+</main>
+</body></html>
