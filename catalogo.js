@@ -671,7 +671,7 @@ const catalogo={
   {
    "name": "Piano",
    "pdf": "livros/piano.pdf",
-   "pages": 60
+   "pages": 61
   }
  ]
 };
